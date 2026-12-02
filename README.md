@@ -1,6 +1,6 @@
 # AURA WEAR — Official Brand Website
 
-🌐 **Live Website URL:** [https://officialaura-wear.surge.sh](https://officialaura-wear.surge.sh)  
+🌐 **Live Website URL:** [https://officialaura-wear.onrender.com](https://officialaura-wear.onrender.com)  
 📸 **Instagram:** [@officialaura_wear](https://www.instagram.com/officialaura_wear)  
 💬 **WhatsApp Direct:** [+91 9265380619](https://wa.me/919265380619)  
 👥 **Founders:** Aarchi Gandhi & Jesal Mistry  
@@ -41,9 +41,10 @@
 
 ## 🚀 How to Re-Deploy / Update
 
-Whenever you edit files in this folder, you can update the live website immediately by running:
+Whenever you edit files in this folder, push to GitHub so Render automatically redeploys:
 
 ```powershell
-npx surge . officialaura-wear.surge.sh
+git add .
+git commit -m "Update site"
+git push
 ```
-*(Log in with `aurawear2005@gmail.com` when prompted.)*

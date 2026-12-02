@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /admin.html
 
-Sitemap: https://officialaura-wear.surge.sh/sitemap.xml
+Sitemap: https://officialaura-wear.onrender.com/sitemap.xml
