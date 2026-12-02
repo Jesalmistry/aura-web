@@ -1,0 +1,16 @@
+{
+  "name": "aura-wear-platform",
+  "version": "2.0.0",
+  "description": "AURA — WEAR YOUR ENERGY | Full-Stack E-Commerce, Custom Design Studio & Admin Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

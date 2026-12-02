@@ -1,0 +1,7 @@
+.vercel
+.surge
+node_modules
+.env
+data/aura.db
+data/aura.db-wal
+data/aura.db-shm

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Owner Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="assets/images/brand/aura-logo-silk.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-[#090a0d] text-[#fbf8f3] min-h-screen">
+
+  <!-- ADMIN LOCK SCREEN -->
+  <div id="admin-auth-screen" class="fixed inset-0 bg-[#07080b] z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#111319] border border-[#d4b072]/40 p-8 shadow-2xl text-center">
+      <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#d4b072]/70 mx-auto mb-4">
+        <img src="assets/images/brand/aura-logo-silk.jpg" alt="AURA" class="w-full h-full object-cover scale-125" />
+      </div>
+      <h1 class="font-cinzel text-2xl font-bold tracking-[0.22em] text-[#ecd19a]">AURA</h1>
+      <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-neutral-400 mt-1 mb-6">Owner Admin Command Center</p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <input
+          type="password"
+          id="admin-passcode-input"
+          placeholder="Enter Owner PIN"
+          required
+          autofocus
+          class="w-full p-3.5 rounded-xl bg-black/50 border border-white/15 text-sm text-center tracking-widest font-mono text-white focus:outline-none focus:border-[#d4b072]"
+        />
+        <button type="submit" class="w-full py-3.5 rounded-xl btn-gold text-xs uppercase tracking-[0.18em]">
+          Unlock Admin Panel
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-neutral-400">
+        <a href="index.html" class="hover:text-[#ecd19a]">← Back to Storefront</a>
+        <span>Protected Owner Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN WORKSPACE -->
+  <div id="admin-main" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-[#0d0f15] border-b border-white/10 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/brand/aura-logo-silk.jpg" alt="AURA" class="w-10 h-10 rounded-full object-cover border border-[#d4b072]/50" />
+          <div>
+            <span class="font-cinzel text-lg font-bold tracking-[0.2em] text-white">AURA ADMIN</span>
+            <span id="admin-db-status" class="block text-[9px] uppercase tracking-[0.25em] text-[#d4b072]">Limited Drops • Orders • Payments</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="AuraAdmin.openChangePin()" class="px-3.5 py-2 rounded-xl bg-[#d4b072]/15 hover:bg-[#d4b072]/25 border border-[#d4b072]/40 text-xs font-bold text-[#ecd19a]">
+            🔑 Change PIN
+          </button>
+          <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white">
+            View Live Site ↗
+          </a>
+          <button type="button" onclick="AuraAdmin.logout()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300">
+            Lock
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="border-t border-white/10 bg-[#090a0d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-2.5 scrollbar-none">
+          <button type="button" data-tab="drops" onclick="AuraAdmin.switchTab('drops')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+            ✦ Limited Drops Manager
+          </button>
+          <button type="button" data-tab="pricing" onclick="AuraAdmin.switchTab('pricing')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+            💲 Studio Pricing
+          </button>
+          <button type="button" data-tab="orders" onclick="AuraAdmin.switchTab('orders')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+            📦 Orders &amp; Live Tracking (<span id="badge-orders">0</span>)
+          </button>
+          <button type="button" data-tab="custom" onclick="AuraAdmin.switchTab('custom')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+            🎨 Custom Studio Designs (<span id="badge-custom">0</span>)
+          </button>
+          <button type="button" data-tab="customers" onclick="AuraAdmin.switchTab('customers')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+            👥 Customers (<span id="badge-customers">0</span>)
+          </button>
+          <button type="button" data-tab="settings" onclick="AuraAdmin.switchTab('settings')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+            💳 Payment &amp; Store Settings
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+
+      <!-- KPI Counters -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-[#111319] border border-white/10">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Active Limited Drops</div>
+          <div id="kpi-drops" class="font-editorial text-3xl font-bold text-[#ecd19a] mt-1">0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#111319] border border-white/10">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Total Orders</div>
+          <div id="kpi-orders" class="font-editorial text-3xl font-bold text-white mt-1">0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#111319] border border-white/10">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Total Revenue</div>
+          <div id="kpi-revenue" class="font-editorial text-3xl font-bold text-emerald-400 mt-1">₹0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#111319] border border-white/10">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Custom Designs</div>
+          <div id="kpi-custom" class="font-editorial text-3xl font-bold text-white mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           TAB 1: LIMITED DROPS MANAGER (ADD / EDIT / REMOVE / WRITE COPY)
+           =============================================================== -->
+      <section id="tab-drops" class="admin-tab-panel space-y-8">
+        <div class="rounded-3xl bg-[#111319] border border-[#d4b072]/30 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+            <div>
+              <span id="drop-form-mode-badge" class="px-3 py-1 rounded-full bg-[#d4b072]/15 text-[#ecd19a] text-[10px] font-bold uppercase tracking-wider">Add New Limited Drop</span>
+              <h2 id="drop-form-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1.5">Publish or Edit a Limited Drop</h2>
+            </div>
+            <button type="button" id="drop-cancel-edit-btn" onclick="AuraAdmin.resetDropForm()" class="hidden px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-neutral-300 hover:text-white">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="admin-drop-form" class="space-y-5">
+            <input type="hidden" id="drop-edit-id" value="" />
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2">
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Drop Title *</label>
+                <input type="text" name="title" required placeholder="e.g. Ouroboros Crimson Crest" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Edition Subtitle</label>
+                <input type="text" name="subtitle" placeholder="e.g. Sacred Infinity Edition" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Selling Price (₹) *</label>
+                <input type="number" name="price" required min="1" placeholder="1499" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Original MRP (₹)</label>
+                <input type="number" name="originalPrice" min="0" placeholder="2199" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Stock Qty *</label>
+                <input type="number" name="stock" required min="0" value="20" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Drop Badge</label>
+                <input type="text" name="badge" placeholder="LIMITED DROP 04" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Category</label>
+                <select name="category" class="w-full p-3 rounded-xl bg-[#090a0d] border border-white/15 text-xs text-white">
+                  <option value="oversized-tee">Oversized Tee</option>
+                  <option value="classic-tee">Classic Crewneck Tee</option>
+                  <option value="polo-tee">Polo T-Shirt</option>
+                  <option value="hoodie">Hoodie</option>
+                  <option value="sweatshirt">Sweatshirt</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Fabric &amp; GSM</label>
+                <input type="text" name="fabric" placeholder="240 GSM Heavyweight Cotton" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Colorway</label>
+                <input type="text" name="color" placeholder="Jet Obsidian Black" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Available Sizes (comma separated)</label>
+                <input type="text" name="sizes" value="S, M, L, XL, XXL" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Drop Photo (Upload File or Paste Path/URL)</label>
+                <div class="flex gap-2">
+                  <input type="file" id="admin-drop-file" accept="image/*" class="w-1/2 text-[11px] text-neutral-400 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#d4b072] file:text-[#090a0d] cursor-pointer bg-black/40 border border-white/15 rounded-xl p-1" />
+                  <input type="text" name="imageUrl" placeholder="Or image URL / path" class="w-1/2 p-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+                </div>
+                <div id="admin-drop-img-preview" class="hidden mt-2"></div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Drop Story / Write-Up Description *</label>
+              <textarea name="description" rows="3" placeholder="Write details about the artwork, fabric feel, fit, and story..." class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" id="drop-submit-btn" class="w-full py-4 rounded-xl btn-gold text-xs uppercase tracking-[0.18em]">
+              + Publish Limited Drop Live
+            </button>
+          </form>
+        </div>
+
+        <!-- Active Drops List -->
+        <div class="rounded-3xl bg-[#111319] border border-white/10 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold text-white">Your Live Limited Drops</h3>
+              <p class="text-xs text-neutral-400">Edit prices, rewrite descriptions, update stock, or remove drops anytime.</p>
+            </div>
+            <button type="button" onclick="AuraAdmin.restoreDefaultDrops()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-neutral-300">
+              Reset to Original 3 Drops
+            </button>
+          </div>
+          <div id="admin-drops-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 1B: CUSTOM STUDIO PRICING MANAGER
+           =============================================================== -->
+      <section id="tab-pricing" class="admin-tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-[#111319] border border-[#d4b072]/30 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-[#d4b072]/15 text-[#ecd19a] text-[10px] font-bold uppercase tracking-wider">Bespoke Studio Rates</span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1.5">Custom Design Studio Pricing</h3>
+              <p class="text-xs text-neutral-400">Set Base Price (Front Print) &amp; Back Print Extra Charge for every category (Hoodies, Polos, Oversized Tees, etc.).</p>
+            </div>
+            <button type="button" onclick="AuraAdmin.resetStudioPricing()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-neutral-300">
+              Reset Default Prices
+            </button>
+          </div>
+
+          <form id="admin-studio-pricing-form" class="space-y-4">
+            <div id="admin-studio-pricing-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div class="pt-3">
+              <button type="submit" class="px-8 py-3.5 rounded-xl btn-gold text-xs uppercase tracking-[0.16em]">
+                Save All Studio Prices
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 2: ORDERS & LIVE TRACKING MANAGER
+           =============================================================== -->
+      <section id="tab-orders" class="admin-tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-[#111319] border border-white/10 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold text-white">Customer Orders &amp; Dispatch Tracking</h3>
+              <p class="text-xs text-neutral-400">Update order stages &amp; tracking numbers — customers see updates immediately in their Order Tracker.</p>
+            </div>
+          </div>
+          <div id="admin-orders-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 3: CUSTOM STUDIO DESIGNS & ARTWORK
+           =============================================================== -->
+      <section id="tab-custom" class="admin-tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-[#111319] border border-white/10 p-6 sm:p-8">
+          <div class="pb-4 mb-6 border-b border-white/10">
+            <h3 class="font-editorial text-2xl font-bold text-white">Customer Custom Studio Creations</h3>
+            <p class="text-xs text-neutral-400">Inspect custom mockups and download raw uploaded customer artwork for printing.</p>
+          </div>
+          <div id="admin-custom-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 4: REGISTERED CUSTOMERS
+           =============================================================== -->
+      <section id="tab-customers" class="admin-tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-[#111319] border border-white/10 p-6 sm:p-8">
+          <div class="pb-4 mb-6 border-b border-white/10">
+            <h3 class="font-editorial text-2xl font-bold text-white">Registered Customer Accounts</h3>
+            <p class="text-xs text-neutral-400">Customers who signed up on your storefront.</p>
+          </div>
+          <div id="admin-customers-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 5: PAYMENT GATEWAY & STORE SETTINGS
+           =============================================================== -->
+      <section id="tab-settings" class="admin-tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-[#111319] border border-[#d4b072]/30 p-6 sm:p-8 max-w-3xl">
+          <h3 class="font-editorial text-2xl font-bold text-white mb-1">Real Payment Gateway &amp; Store Settings</h3>
+          <p class="text-xs text-neutral-400 mb-6">Connect your live Razorpay Key ID and/or Merchant UPI ID to receive real customer payments online.</p>
+
+          <form id="admin-settings-form" class="space-y-5">
+            <div class="p-4 rounded-2xl bg-[#d4b072]/10 border border-[#d4b072]/30 space-y-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#ecd19a]">💳 Real Payment Gateway Configuration</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-neutral-300 mb-1">Razorpay Key ID (rzp_live_... or rzp_test_...)</label>
+                  <input type="text" id="set-razorpay-key" placeholder="rzp_live_xxxxxxxxxxxxxx" class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white focus:border-[#d4b072] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-neutral-300 mb-1">Razorpay Key Secret (Server-Side Signature Verification)</label>
+                  <input type="password" id="set-razorpay-secret" placeholder="Enter to set/update secret" class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white focus:border-[#d4b072] focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-neutral-300 mb-1">Merchant UPI ID (for Direct QR / GPay / PhonePe)</label>
+                  <input type="text" id="set-upi-id" placeholder="yourname@okaxis" class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white focus:border-[#d4b072] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-neutral-300 mb-1">Merchant Display Name</label>
+                  <input type="text" id="set-upi-name" placeholder="AURA WEAR" class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">WhatsApp Order Number (with 91)</label>
+                <input type="text" id="set-whatsapp" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white" />
+              </div>
+              <div class="p-3 rounded-xl bg-[#d4b072]/10 border border-[#d4b072]/35">
+                <label class="block text-[10px] font-bold uppercase text-[#ecd19a] mb-1">🔑 Owner Admin PIN (Change Anytime)</label>
+                <input type="text" id="set-admin-pin" placeholder="Enter new PIN (min 4 chars)" class="w-full p-2.5 rounded-xl bg-black/60 border border-[#d4b072]/40 text-xs font-mono text-white focus:outline-none focus:border-[#ecd19a]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Free Shipping Threshold (₹)</label>
+                <input type="number" id="set-free-ship" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Standard Shipping Fee (₹)</label>
+                <input type="number" id="set-ship-fee" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Top Announcement Ticker</label>
+              <input type="text" id="set-announcement" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white" />
+            </div>
+
+            <!-- Cross-Device Global Cloud Sync -->
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">☁️ Cross-Device Global Sync (See Changes Everywhere)</div>
+              <p class="text-[11px] text-neutral-300 leading-relaxed">
+                By default, browser edits stay only in this browser. To sync your Limited Drops, Prices, Orders &amp; new Admin PIN across <strong>all phones &amp; browsers</strong> instantly, paste a free <strong>Firebase Realtime Database URL</strong> (ending in <code>.json</code>) below — or export a snapshot file for deployment.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="url" id="set-cloud-sync-url" placeholder="https://your-project-default-rtdb.firebaseio.com/aura.json" class="flex-1 p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white focus:border-emerald-400 focus:outline-none" />
+                <button type="button" onclick="AuraAdmin.syncNow()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0">
+                  Sync Now
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="AuraAdmin.downloadSnapshot()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-[#ecd19a]">
+                  ⬇ Export aura-data.json Snapshot
+                </button>
+                <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-emerald-300 cursor-pointer">
+                  ⬆ Import / Restore Backup JSON
+                  <input type="file" id="admin-import-snapshot" accept=".json,application/json" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="px-8 py-3.5 rounded-xl btn-gold text-xs uppercase tracking-wider">
+              Save Payment &amp; Store Settings
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- INSTANT CHANGE PIN MODAL -->
+  <div id="change-pin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#111319] border border-[#d4b072]/45 p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <h4 class="font-editorial text-2xl font-bold text-white">Change Owner PIN</h4>
+        <button type="button" onclick="AuraAdmin.closeChangePinModal()" class="text-neutral-400 hover:text-white text-lg">✕</button>
+      </div>
+      <form id="change-pin-form" class="space-y-3.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Current PIN</label>
+          <input type="password" name="currentPin" required class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">New PIN (min 4 characters)</label>
+          <input type="password" name="newPin" required minlength="4" class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Confirm New PIN</label>
+          <input type="password" name="confirmPin" required minlength="4" class="w-full p-3 rounded-xl bg-black/50 border border-white/15 text-xs font-mono text-white" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl btn-gold text-xs uppercase tracking-wider">
+          Update PIN Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

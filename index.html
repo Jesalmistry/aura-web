@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — WEAR YOUR ENERGY | Limited Drops &amp; Custom Design Studio</title>
+  <meta name="description" content="AURA — Wear Your Energy (@officialaura_wear). Shop numbered Limited Streetwear Drops or design custom Hoodies, Polo T-Shirts, and Oversized Tees online. Founded by Aarchi Gandhi &amp; Jesal Mistry." />
+  <meta name="keywords" content="AURA Wear Your Energy, Aura Wear, officialaura_wear, officialaura-wear, custom hoodie India, custom polo t-shirt, oversized streetwear limited drops, Aarchi Gandhi, Jesal Mistry" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://officialaura-wear.surge.sh/" />
+  <link rel="icon" type="image/jpeg" href="assets/images/brand/aura-logo-silk.jpg" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AURA — WEAR YOUR ENERGY" />
+  <meta property="og:title" content="AURA — WEAR YOUR ENERGY | Limited Drops &amp; Custom Design Studio" />
+  <meta property="og:description" content="Shop exclusive Limited Drops or create your own custom Oversized Tees, Hoodies, and Polo T-Shirts in our interactive studio." />
+  <meta property="og:url" content="https://officialaura-wear.surge.sh/" />
+  <meta property="og:image" content="https://officialaura-wear.surge.sh/assets/images/brand/aura-logo-silk.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AURA — WEAR YOUR ENERGY" />
+  <meta name="twitter:description" content="Limited Streetwear Drops &amp; Interactive Custom Apparel Studio in India." />
+  <meta name="twitter:image" content="https://officialaura-wear.surge.sh/assets/images/brand/aura-logo-silk.jpg" />
+
+  <!-- Google Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "AURA — WEAR YOUR ENERGY",
+    "alternateName": ["Aura Wear", "officialaura_wear"],
+    "url": "https://officialaura-wear.surge.sh/",
+    "logo": "https://officialaura-wear.surge.sh/assets/images/brand/aura-logo-silk.jpg",
+    "image": "https://officialaura-wear.surge.sh/assets/images/brand/aura-logo-silk.jpg",
+    "description": "Luxury streetwear Limited Drops and Custom Apparel Design Studio for Oversized Tees, Hoodies, and Polo T-Shirts.",
+    "email": "aurawear2005@gmail.com",
+    "telephone": "+91-9265380619",
+    "sameAs": [
+      "https://www.instagram.com/officialaura_wear"
+    ],
+    "founder": [
+      { "@type": "Person", "name": "Aarchi Gandhi" },
+      { "@type": "Person", "name": "Jesal Mistry" }
+    ]
+  }
+  </script>
+
+  <!-- Preconnect & Fast Fonts (UI + Full Studio Typography Collection) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bodoni+Moda:ital,wght@0,600;0,800;1,600&family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@600;800&family=Oswald:wght@500;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Righteous&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&family=UnifrakturMaguntia&display=swap" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Real Razorpay Checkout SDK (deferred for fast paint) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <!-- Custom Luxury Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-[#090a0d] text-[#fbf8f3] selection:bg-[#d4b072] selection:text-[#090a0d]">
+
+  <!-- ===================================================================
+       1. CINEMATIC BRAND INTRO (Obsidian Spark -> Champagne Silk -> Exact Original Logo)
+       =================================================================== -->
+  <div id="aura-preloader">
+    <div class="intro-obsidian-veil"></div>
+    <div class="intro-silk-shimmer"></div>
+    <canvas id="aura-intro-canvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
+
+    <div id="intro-stage-content" class="relative z-20 text-center px-6 flex flex-col items-center">
+      <!-- Orbital Gold Halo + Exact Original Logo Medallion -->
+      <div class="relative flex items-center justify-center w-72 h-72 sm:w-88 sm:h-88">
+        <div class="intro-orbit-ring"></div>
+        <div class="intro-orbit-ring-inner"></div>
+
+        <div class="intro-original-logo-wrap relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-[#d4b072]/80 shadow-[0_24px_80px_rgba(0,0,0,0.45),0_0_55px_rgba(212,176,114,0.35)] bg-[#f6efe4]">
+          <img
+            src="assets/images/brand/aura-logo-silk.jpg"
+            alt="AURA — WEAR YOUR ENERGY Official Logo"
+            class="w-full h-full object-cover scale-[1.03] select-none"
+          />
+          <div class="intro-sheen-sweep"></div>
+        </div>
+      </div>
+
+      <div class="intro-atelier-caption mt-5 text-[10px] sm:text-[11px] font-bold tracking-[0.42em] text-[#ecd19a] uppercase">
+        BESPOKE COUTURE &amp; LIMITED DROPS
+      </div>
+
+      <div class="preloader-progress-track">
+        <div class="preloader-progress-fill"></div>
+      </div>
+
+      <button id="preloader-skip-btn" type="button" class="mt-5 px-5 py-2 rounded-full bg-[#121316]/90 border border-[#d4b072]/50 text-[#ecd19a] text-[10px] font-bold uppercase tracking-[0.2em] shadow-lg hover:bg-[#d4b072] hover:text-[#090a0d] transition">
+        Enter Atelier →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       2. TOP ANNOUNCEMENT TICKER
+       =================================================================== -->
+  <div class="bg-[#050608] border-b border-[#d4b072]/20 py-2 px-4 text-center">
+    <p id="announcement-banner-text" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-[#ecd19a] uppercase">
+      COMPLIMENTARY PAN-INDIA EXPRESS SHIPPING OVER ₹1,999 &nbsp;✦&nbsp; LIMITED DROPS LIVE NOW &nbsp;✦&nbsp; CUSTOM DESIGN STUDIO OPEN
+    </p>
+  </div>
+
+  <!-- ===================================================================
+       3. LUXURY GLASS HEADER
+       =================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#090a0d]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Left: Mobile Toggle + Brand -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <button type="button" onclick="AuraApp.toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full overflow-hidden border border-[#d4b072]/60 shadow-[0_0_20px_rgba(212,176,114,0.2)] shrink-0">
+            <img src="assets/images/brand/aura-logo-silk.jpg" alt="AURA Crest" class="w-full h-full object-cover scale-125 group-hover:scale-135 transition duration-500" />
+          </div>
+          <div>
+            <span class="font-cinzel text-xl sm:text-2xl font-extrabold tracking-[0.24em] text-white block leading-none">AURA</span>
+            <span class="text-[8px] sm:text-[9px] tracking-[0.36em] text-[#d4b072] font-semibold uppercase block mt-1">WEAR YOUR ENERGY</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wider uppercase text-neutral-300">
+        <a href="#limited-drops" class="hover:text-[#ecd19a] transition flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#d4b072] animate-pulse"></span>
+          Limited Drops
+        </a>
+        <a href="#custom-studio" class="hover:text-[#ecd19a] transition">Design Studio</a>
+        <button type="button" onclick="AuraApp.openTrackOrderModal()" class="hover:text-[#ecd19a] transition uppercase">Track Order</button>
+        <a href="about.html" class="hover:text-[#ecd19a] transition">About Us</a>
+      </nav>
+
+      <!-- Right Actions: Customer Auth / Account + Bag -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Guest Actions -->
+        <div id="header-guest-actions" class="flex items-center gap-2">
+          <button type="button" onclick="AuraApp.openAuthModal('login')" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl border border-white/15 text-xs font-semibold text-neutral-200 hover:border-[#d4b072] transition">
+            Sign In
+          </button>
+          <button type="button" onclick="AuraApp.openAuthModal('register')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-[#ecd19a] border border-[#d4b072]/35 transition">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Logged-In Customer Actions -->
+        <div id="header-user-actions" class="hidden flex items-center gap-2">
+          <button type="button" onclick="AuraApp.openAccountModal('orders')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#d4b072]/15 border border-[#d4b072]/45 text-xs font-bold text-[#ecd19a] hover:bg-[#d4b072]/25 transition">
+            <span>✦</span>
+            <span>Hi, <span id="header-user-name">Member</span></span>
+          </button>
+        </div>
+
+        <!-- Shopping Bag -->
+        <button type="button" onclick="AuraApp.openCartDrawer()" class="relative p-2.5 rounded-xl bg-white/5 border border-white/15 text-white hover:border-[#d4b072] transition" aria-label="Shopping Bag">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+          <span class="cart-count-badge hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#d4b072] text-[#090a0d] text-[10px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu-overlay" onclick="AuraApp.toggleMobileMenu()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+  <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-72 bg-[#0d0f14] border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <span class="font-cinzel text-lg font-bold tracking-widest text-[#ecd19a]">AURA ATELIER</span>
+        <button type="button" onclick="AuraApp.toggleMobileMenu()" class="text-neutral-400 hover:text-white text-lg">✕</button>
+      </div>
+      <nav class="flex flex-col gap-3 py-6 text-sm font-semibold text-neutral-200">
+        <a href="#limited-drops" onclick="AuraApp.toggleMobileMenu()" class="py-2 border-b border-white/5 text-[#ecd19a]">✦ Limited Drops</a>
+        <a href="#custom-studio" onclick="AuraApp.toggleMobileMenu()" class="py-2 border-b border-white/5">🎨 Custom Design Studio</a>
+        <button type="button" onclick="AuraApp.toggleMobileMenu(); AuraApp.openTrackOrderModal()" class="py-2 text-left border-b border-white/5">📦 Track Your Order</button>
+        <button type="button" onclick="AuraApp.toggleMobileMenu(); AuraApp.openAccountModal('profile')" class="py-2 text-left border-b border-white/5">👤 Profile &amp; Saved Designs</button>
+        <a href="about.html" onclick="AuraApp.toggleMobileMenu()" class="py-2 border-b border-white/5">👥 About Us &amp; Founders</a>
+      </nav>
+    </div>
+    <button type="button" onclick="AuraApp.toggleMobileMenu(); AuraApp.replayPreloader()" class="w-full py-2.5 rounded-xl border border-white/15 text-xs text-neutral-400 hover:text-white">
+      ✦ Replay Intro Animation
+    </button>
+  </div>
+
+  <!-- ===================================================================
+       4. HERO SECTION — LIQUID CHAMPAGNE SILK × OBSIDIAN COUTURE
+       =================================================================== -->
+  <section class="silk-surface silk-waves text-[#090a0d] border-b border-[#d4b072]/35 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#090a0d]/90 text-[#ecd19a] text-[10px] font-bold uppercase tracking-[0.25em] shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-[#ecd19a] animate-ping"></span>
+            <span>Luxury Streetwear &amp; Bespoke Studio</span>
+          </div>
+
+          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.03] tracking-tight text-[#090a0d]">
+            Wear Your <span class="italic text-[#8b662d]">Energy</span>.<br />
+            Crafted To Stand Apart.
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#2f3138] max-w-xl leading-relaxed font-medium">
+            Discover numbered <strong>Limited Drops</strong> engineered on heavyweight luxury cotton, or enter the <strong>AURA Custom Studio</strong> to upload your own artwork on Hoodies, Polos, Oversized Tees &amp; more.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="#limited-drops" class="btn-obsidian px-8 py-4 rounded-2xl text-xs font-bold uppercase tracking-[0.18em] text-center shadow-xl">
+              Shop Limited Drops
+            </a>
+            <a href="#custom-studio" class="btn-gold px-8 py-4 rounded-2xl text-xs uppercase tracking-[0.18em] text-center shadow-xl">
+              ✦ Create Custom Design
+            </a>
+          </div>
+
+          <!-- Brand Pillars -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#090a0d]/15 max-w-lg">
+            <div>
+              <div class="font-cinzel text-lg sm:text-xl font-extrabold text-[#090a0d]">240–380</div>
+              <div class="text-[11px] font-semibold text-[#4b4d55]">GSM Heavyweight</div>
+            </div>
+            <div>
+              <div class="font-cinzel text-lg sm:text-xl font-extrabold text-[#090a0d]">100%</div>
+              <div class="text-[11px] font-semibold text-[#4b4d55]">Live Custom Studio</div>
+            </div>
+            <div>
+              <div class="font-cinzel text-lg sm:text-xl font-extrabold text-[#090a0d]">Online</div>
+              <div class="text-[11px] font-semibold text-[#4b4d55]">UPI, Cards &amp; Tracking</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Official Silk Logo & Replayable Brand Intro Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md">
+            <div class="relative rounded-[2rem] overflow-hidden border-2 border-[#090a0d]/15 shadow-[0_24px_55px_-15px_rgba(9,10,13,0.35)] bg-[#f6efe4]">
+              <img src="assets/images/brand/aura-logo-silk.jpg" alt="AURA — Wear Your Energy Official Silk Brand Crest" class="w-full h-auto object-cover" />
+              <div class="p-4 bg-[#090a0d] text-white flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#ecd19a]">Official Brand Film</div>
+                  <div class="font-editorial text-base font-semibold">AURA — Wear Your Energy</div>
+                </div>
+                <button type="button" onclick="AuraApp.replayPreloader()" class="px-3.5 py-2 rounded-xl bg-[#d4b072] text-[#090a0d] text-[10px] font-bold uppercase tracking-wider hover:brightness-110 transition">
+                  ▶ Watch Intro
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       5. LIMITED DROPS (STRICTLY ONLY THE 3 DROPS PROVIDED — NO EXTRAS)
+       =================================================================== -->
+  <section id="limited-drops" class="obsidian-glow py-20 sm:py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/10">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d4b072]">NUMBERED RELEASES</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-white mt-1">Limited Drops</h2>
+          <p class="text-xs sm:text-sm text-neutral-400 mt-2 max-w-xl">
+            Exclusive small-batch editions. Once sold out, these prints are vaulted permanently. Order directly online with instant checkout &amp; live tracking.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="drops-live-count" class="px-4 py-2 rounded-full bg-white/5 border border-[#d4b072]/35 text-xs font-bold text-[#ecd19a]">
+            3 Exclusive Drops
+          </span>
+        </div>
+      </div>
+
+      <!-- Limited Drops Grid (Populated dynamically from AuraStore — strictly ONLY owner drops) -->
+      <div id="limited-drops-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered by app.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       6. INTERACTIVE CUSTOM DESIGN STUDIO (ALL CATEGORIES & ALL COLORS)
+       =================================================================== -->
+  <section id="custom-studio" class="py-20 sm:py-24 bg-[#0b0d12] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-[#d4b072]">INTERACTIVE ATELIER WORKBENCH</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-white mt-2">Custom Design Studio</h2>
+        <p class="text-xs sm:text-sm text-neutral-400 mt-3 leading-relaxed">
+          Choose any garment category — Oversized Tees, Hoodies, Polo T-Shirts, Sweatshirts, Acid-Wash, Full-Sleeves &amp; more. Pick any color, upload your artwork on Front &amp; Back, customize typography, and order online.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-[#111319] border border-[#d4b072]/25 shadow-[0_30px_90px_rgba(0,0,0,0.65)] overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- LEFT 6 COLS: LIVE INTERACTIVE MOCKUP CANVAS -->
+          <div class="lg:col-span-6 p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between bg-[#0e1016]">
+            <!-- Top Studio Stage Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2">
+                <button type="button" data-view="front" onclick="AuraStudio.switchView('front')" class="studio-view-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#d4b072] text-[#090a0d]">
+                  Front View
+                </button>
+                <button type="button" data-view="back" onclick="AuraStudio.switchView('back')" class="studio-view-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/10 text-neutral-300">
+                  Back View
+                </button>
+              </div>
+              <span id="studio-summary-badge" class="text-[11px] font-semibold text-[#ecd19a] bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                Oversized Tee • Obsidian Black • M
+              </span>
+            </div>
+
+            <!-- Interactive Silk Mockup Stage -->
+            <div id="studio-garment-canvas" class="studio-stage-bg relative rounded-2xl aspect-[400/420] w-full max-w-[440px] mx-auto overflow-hidden flex items-center justify-center shadow-inner border border-[#d4b072]/30">
+              <div id="studio-svg-layer" class="w-full h-full"></div>
+
+              <!-- Printable Zone Overlay (Independent Drag & Drop for Art & Multiple Texts) -->
+              <div id="studio-print-zone" class="print-zone-guide absolute w-[42%] h-[52%] top-[26%] left-[29%] rounded-xl overflow-hidden touch-none">
+                <div id="studio-artwork-layer" class="absolute hidden pointer-events-auto cursor-grab active:cursor-grabbing hover:outline hover:outline-1 hover:outline-dashed hover:outline-[#d4b072]" style="left:50%;top:42%;width:72%;"></div>
+                <div id="studio-texts-container" class="absolute inset-0 pointer-events-none"></div>
+
+                <div id="studio-empty-hint" class="w-full h-full flex flex-col items-center justify-center text-center p-2 pointer-events-none">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-[#8b662d] bg-white/80 px-2.5 py-1 rounded-full shadow-sm">
+                    Print Zone
+                  </span>
+                  <span class="text-[9px] text-neutral-700 mt-1 font-medium bg-white/70 px-2 py-0.5 rounded">Upload art or add text</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Stage Hint + Live Price -->
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-neutral-400">Estimated Custom Piece</div>
+                <div class="flex items-baseline gap-2">
+                  <span id="studio-live-price" class="text-2xl font-extrabold text-white">₹1,199</span>
+                  <span id="studio-back-extra-info" class="text-[11px] text-[#d4b072]">Add back artwork anytime (+₹250)</span>
+                </div>
+              </div>
+              <button type="button" onclick="AuraStudio.clearActiveLayer()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-rose-500/15 text-xs text-neutral-300 hover:text-rose-300 border border-white/10 transition">
+                Clear Current Side
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT 6 COLS: DESIGN CONTROLS -->
+          <div class="lg:col-span-6 p-5 sm:p-8 space-y-6 max-h-[820px] overflow-y-auto">
+
+            <!-- 1. Category Selector -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecd19a] mb-2.5">
+                1. Select Garment Category
+              </label>
+              <div id="studio-category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <!-- Rendered by studio.js -->
+              </div>
+            </div>
+
+            <!-- 2. Full Color Palette + Custom Hex -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecd19a]">
+                  2. Garment Color (All Shades)
+                </label>
+                <label class="flex items-center gap-2 text-[11px] text-neutral-300 cursor-pointer bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
+                  <span>Custom Picker</span>
+                  <input type="color" id="studio-custom-hex" value="#141518" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+              </div>
+              <div id="studio-color-swatches" class="flex flex-wrap gap-2.5">
+                <!-- Rendered by studio.js -->
+              </div>
+            </div>
+
+            <!-- 3. Upload Artwork / Presets / Placement Controls -->
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecd19a]">
+                  3. Upload Your Design / Logo
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="AuraStudio.applyPresetEmblem('phoenix')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-[#ecd19a]">
+                    + Aura Crest
+                  </button>
+                  <button type="button" onclick="AuraStudio.applyPresetEmblem('starburst')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-[#ecd19a]">
+                    + Starburst
+                  </button>
+                </div>
+              </div>
+
+              <label class="block border-2 border-dashed border-[#d4b072]/40 hover:border-[#ecd19a] rounded-xl p-4 text-center cursor-pointer bg-black/30 transition">
+                <input type="file" id="studio-art-upload" accept="image/*" class="hidden" />
+                <div class="text-xs font-bold text-white">Click to Upload PNG / JPG / SVG Artwork</div>
+                <div class="text-[10px] text-neutral-400 mt-0.5">Places directly onto the active Front or Back view — drag on canvas to move!</div>
+              </label>
+
+              <!-- Position, Scale, Rotate, Opacity Sliders -->
+              <div class="grid grid-cols-2 gap-3 text-[11px]">
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Scale</span><span id="studio-scale-val" class="text-white font-bold">75%</span></div>
+                  <input type="range" id="studio-scale-range" min="20" max="160" value="75" oninput="AuraStudio.updateLayerProp('scale', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Rotate</span><span id="studio-rotate-val" class="text-white font-bold">0°</span></div>
+                  <input type="range" id="studio-rotate-range" min="-180" max="180" value="0" oninput="AuraStudio.updateLayerProp('rotate', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Horizontal (X)</span></div>
+                  <input type="range" id="studio-x-range" min="10" max="90" value="50" oninput="AuraStudio.updateLayerProp('x', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Vertical (Y)</span></div>
+                  <input type="range" id="studio-y-range" min="10" max="90" value="45" oninput="AuraStudio.updateLayerProp('y', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+              </div>
+              <div class="text-[11px]">
+                <div class="flex justify-between text-neutral-400 mb-1"><span>Opacity</span></div>
+                <input type="range" id="studio-opacity-range" min="20" max="100" value="100" oninput="AuraStudio.updateLayerProp('opacity', this.value)" class="w-full accent-[#d4b072]" />
+              </div>
+            </div>
+
+            <!-- 4. Custom Typography (Multiple Layers & Multi-line) -->
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecd19a]">
+                  4. Custom Text / Monograms
+                </label>
+                <button type="button" onclick="AuraStudio.addTextLayer()" class="px-3 py-1 rounded-lg bg-[#d4b072] text-[#090a0d] text-[10px] font-bold uppercase tracking-wider hover:brightness-110 transition">
+                  + Add Another Text
+                </button>
+              </div>
+
+              <!-- Text Layer Switcher Pills -->
+              <div id="studio-text-layers-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-start">
+                <textarea id="studio-custom-text" rows="2" placeholder="Type text (press Enter for new line below)..." oninput="AuraStudio.updateActiveTextProp('text', this.value)" class="sm:col-span-2 p-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-[#d4b072] resize-y"></textarea>
+                <select id="studio-text-font" onchange="AuraStudio.updateActiveTextProp('font', this.value)" class="p-2.5 rounded-xl bg-[#090a0d] border border-white/15 text-xs text-white">
+                  <optgroup label="✦ Luxury &amp; Couture">
+                    <option value="Cinzel, serif" style="font-family: Cinzel, serif;">Cinzel (Luxury Royal)</option>
+                    <option value="'Cormorant Garamond', serif" style="font-family: 'Cormorant Garamond', serif;">Cormorant Garamond (Editorial)</option>
+                    <option value="'Playfair Display', serif" style="font-family: 'Playfair Display', serif;">Playfair Display (Classic Serif)</option>
+                    <option value="'Bodoni Moda', serif" style="font-family: 'Bodoni Moda', serif;">Bodoni Moda (High Fashion)</option>
+                  </optgroup>
+                  <optgroup label="🔥 Streetwear &amp; Bold Display">
+                    <option value="'Bebas Neue', sans-serif" style="font-family: 'Bebas Neue', sans-serif;">Bebas Neue (Tall Street)</option>
+                    <option value="Anton, sans-serif" style="font-family: Anton, sans-serif;">Anton (Heavy Impact)</option>
+                    <option value="Oswald, sans-serif" style="font-family: Oswald, sans-serif;">Oswald (Condensed)</option>
+                    <option value="'Archivo Black', sans-serif" style="font-family: 'Archivo Black', sans-serif;">Archivo Black (Ultra Wide)</option>
+                    <option value="Syne, sans-serif" style="font-family: Syne, sans-serif;">Syne (Avant-Garde)</option>
+                    <option value="Righteous, sans-serif" style="font-family: Righteous, sans-serif;">Righteous (Retro Street)</option>
+                    <option value="'Plus Jakarta Sans', sans-serif" style="font-family: 'Plus Jakarta Sans', sans-serif;">Jakarta Sans (Clean Modern)</option>
+                  </optgroup>
+                  <optgroup label="⚔ Gothic &amp; Old English">
+                    <option value="UnifrakturMaguntia, serif" style="font-family: UnifrakturMaguntia, serif;">Old English (Gothic Blackletter)</option>
+                  </optgroup>
+                  <optgroup label="✒ Script &amp; Signature">
+                    <option value="'Great Vibes', cursive" style="font-family: 'Great Vibes', cursive;">Great Vibes (Calligraphy)</option>
+                    <option value="'Dancing Script', cursive" style="font-family: 'Dancing Script', cursive;">Dancing Script (Flow)</option>
+                    <option value="Pacifico, cursive" style="font-family: Pacifico, cursive;">Pacifico (Brush Script)</option>
+                    <option value="Caveat, cursive" style="font-family: Caveat, cursive;">Caveat (Handwritten)</option>
+                  </optgroup>
+                  <optgroup label="🏆 Varsity &amp; Cyber">
+                    <option value="'Alfa Slab One', serif" style="font-family: 'Alfa Slab One', serif;">Alfa Slab (Varsity Block)</option>
+                    <option value="Impact, sans-serif" style="font-family: Impact, sans-serif;">Impact (Poster Bold)</option>
+                    <option value="Orbitron, sans-serif" style="font-family: Orbitron, sans-serif;">Orbitron (Futuristic Cyber)</option>
+                    <option value="'Space Grotesk', sans-serif" style="font-family: 'Space Grotesk', sans-serif;">Space Grotesk (Tech)</option>
+                    <option value="'JetBrains Mono', monospace" style="font-family: 'JetBrains Mono', monospace;">JetBrains Mono (Code / Label)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 text-[11px] text-neutral-300">
+                <label class="flex items-center gap-2">
+                  <span>Text Color</span>
+                  <input type="color" id="studio-text-color" value="#D4B072" oninput="AuraStudio.updateActiveTextProp('color', this.value)" class="w-6 h-6 rounded bg-transparent border-0 cursor-pointer" />
+                </label>
+                <label class="flex items-center gap-2 flex-1">
+                  <span>Size</span>
+                  <input type="range" id="studio-text-size" min="10" max="40" value="18" oninput="AuraStudio.updateActiveTextProp('size', this.value)" class="w-full accent-[#d4b072]" />
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] pt-1 border-t border-white/10">
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Text Up / Down (Y)</span><span id="studio-text-y-val" class="text-white font-bold">78%</span></div>
+                  <input type="range" id="studio-text-y-range" min="5" max="95" value="78" oninput="AuraStudio.updateActiveTextProp('y', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Text Left / Right (X)</span><span id="studio-text-x-val" class="text-white font-bold">50%</span></div>
+                  <input type="range" id="studio-text-x-range" min="8" max="92" value="50" oninput="AuraStudio.updateActiveTextProp('x', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-neutral-400 mb-1"><span>Text Rotate</span></div>
+                  <input type="range" id="studio-text-rotate-range" min="-180" max="180" value="0" oninput="AuraStudio.updateActiveTextProp('rotate', this.value)" class="w-full accent-[#d4b072]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Size, Fabric & Tailoring Notes -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecd19a] mb-2">5. Select Size &amp; Fabric</label>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <button type="button" onclick="AuraStudio.selectSize('XS', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white/5 text-neutral-300 border-white/15">XS</button>
+                  <button type="button" onclick="AuraStudio.selectSize('S', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white/5 text-neutral-300 border-white/15">S</button>
+                  <button type="button" onclick="AuraStudio.selectSize('M', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-[#d4b072] text-[#090a0d] border-[#d4b072]">M</button>
+                  <button type="button" onclick="AuraStudio.selectSize('L', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white/5 text-neutral-300 border-white/15">L</button>
+                  <button type="button" onclick="AuraStudio.selectSize('XL', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white/5 text-neutral-300 border-white/15">XL</button>
+                  <button type="button" onclick="AuraStudio.selectSize('XXL', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white/5 text-neutral-300 border-white/15">XXL</button>
+                  <button type="button" onclick="AuraStudio.selectSize('Custom Fit', this)" class="studio-size-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white/5 text-neutral-300 border-white/15">Custom Fit</button>
+                </div>
+                <select id="studio-fabric-select" onchange="AuraStudio.setFabric(this.value)" class="w-full p-3 rounded-xl bg-[#090a0d] border border-white/15 text-xs text-white mb-2.5"></select>
+                <input type="text" placeholder="Special tailoring / print instructions (optional)..." oninput="AuraStudio.setNotes(this.value)" class="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-[#d4b072]" />
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <button type="button" onclick="AuraStudio.addToCartFromStudio()" class="sm:col-span-2 py-4 px-5 rounded-2xl btn-gold text-xs uppercase tracking-[0.16em] shadow-xl">
+                Add Custom Design to Bag &amp; Pay Online
+              </button>
+              <button type="button" onclick="AuraStudio.saveToCustomerProfile()" class="py-4 px-4 rounded-2xl border border-[#d4b072]/40 text-[#ecd19a] hover:bg-[#d4b072]/10 text-xs font-bold uppercase tracking-wider transition">
+                Save to Profile
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       7. ABOUT US TEASER + LUXURY FOOTER
+       =================================================================== -->
+  <section class="py-14 bg-[#090a0d] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-r from-[#141720] via-[#111319] to-[#141720] border border-[#d4b072]/30 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#d4b072]">THE VISIONARIES &amp; ATELIER STORY</span>
+          <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-white mt-1">Crafted by Aarchi Gandhi &amp; Jesal Mistry</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 mt-1.5 max-w-xl">Read our brand story, fabric philosophy, and meet the founders behind AURA — Wear Your Energy.</p>
+        </div>
+        <a href="about.html" class="btn-gold px-7 py-3.5 rounded-xl text-xs uppercase tracking-[0.16em] shrink-0">
+          About Us &amp; Founders →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       8. LUXURY FOOTER
+       =================================================================== -->
+  <footer class="bg-[#050608] text-neutral-400 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="assets/images/brand/aura-logo-silk.jpg" alt="AURA" class="w-10 h-10 rounded-full object-cover border border-[#d4b072]/50" />
+            <div>
+              <div class="font-cinzel text-lg font-bold tracking-[0.22em] text-white">AURA</div>
+              <div class="text-[9px] tracking-[0.35em] text-[#d4b072] uppercase">WEAR YOUR ENERGY</div>
+            </div>
+          </div>
+          <p class="text-xs text-neutral-400 max-w-sm leading-relaxed">
+            Limited streetwear drops &amp; bespoke custom apparel studio crafted in India by Aarchi Gandhi &amp; Jesal Mistry.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Customer Portal</h5>
+          <ul class="space-y-2 text-xs">
+            <li><button type="button" onclick="AuraApp.openAuthModal('register')" class="hover:text-[#ecd19a]">Register / Sign In</button></li>
+            <li><button type="button" onclick="AuraApp.openAccountModal('orders')" class="hover:text-[#ecd19a]">My Orders &amp; Tracking</button></li>
+            <li><button type="button" onclick="AuraApp.openTrackOrderModal()" class="hover:text-[#ecd19a]">Track Order by ID</button></li>
+            <li><button type="button" onclick="AuraApp.openAccountModal('designs')" class="hover:text-[#ecd19a]">Saved Custom Designs</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Connect &amp; Support</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="about.html" class="hover:text-[#ecd19a]">About Us &amp; Founders</a></li>
+            <li><a href="mailto:aurawear2005@gmail.com" class="hover:text-white">Email: aurawear2005@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/officialaura_wear" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @officialaura_wear</a></li>
+            <li><a href="https://wa.me/919265380619" target="_blank" rel="noopener noreferrer" class="wa-direct-link hover:text-emerald-400">WhatsApp +91 9265380619</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 gap-3">
+        <div>© 2026 AURA — WEAR YOUR ENERGY. All rights reserved.</div>
+        <div>Razorpay &amp; UPI Secured Online Payments • Pan-India Express Delivery</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       9. MODALS & DRAWERS
+       =================================================================== -->
+
+  <!-- Drop Quick-View Modal -->
+  <div id="drop-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-[#111319] border border-[#d4b072]/35 overflow-hidden shadow-2xl my-auto">
+      <button type="button" onclick="AuraApp.closeDropModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 text-white hover:text-[#ecd19a] flex items-center justify-center border border-white/15">✕</button>
+      <div id="drop-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="cart-drawer-overlay" onclick="AuraApp.closeCartDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#0f1117] border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h3 class="font-editorial text-2xl font-bold text-white">Your Bag</h3>
+        <span class="cart-count-badge hidden px-2 py-0.5 rounded-full bg-[#d4b072] text-[#090a0d] text-[10px] font-extrabold">0</span>
+      </div>
+      <button type="button" onclick="AuraApp.closeCartDrawer()" class="p-2 text-neutral-400 hover:text-white text-lg">✕</button>
+    </div>
+
+    <div class="px-5 py-3 bg-[#d4b072]/10 border-b border-[#d4b072]/20">
+      <div id="cart-shipping-progress-text" class="text-[11px] font-semibold text-[#ecd19a] mb-1.5">Free shipping over ₹1,999</div>
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <div id="cart-shipping-progress-bar" class="h-full bg-gradient-to-r from-[#d4b072] to-[#ecd19a] transition-all duration-500" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+      <div class="text-4xl mb-3">🛍️</div>
+      <div class="font-editorial text-2xl font-bold text-white">Your bag is empty</div>
+      <p class="text-xs text-neutral-400 mt-1 mb-5">Shop a Limited Drop or build a custom design in the Studio.</p>
+      <button type="button" onclick="AuraApp.closeCartDrawer()" class="px-6 py-2.5 rounded-xl btn-gold text-xs uppercase tracking-wider">Explore Drops</button>
+    </div>
+
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <div id="cart-footer" class="hidden p-5 border-t border-white/10 bg-[#090a0d] space-y-4">
+      <div class="flex gap-2">
+        <input type="text" id="cart-coupon-input" placeholder="Promo code (AURA10 / WELCOME200)" class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-[#d4b072]" />
+        <button type="button" onclick="AuraApp.applyCouponCode()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-[#ecd19a]">Apply</button>
+      </div>
+      <div class="space-y-1.5 text-xs text-neutral-400">
+        <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal-val" class="text-white font-semibold">₹0</span></div>
+        <div class="flex justify-between text-emerald-400"><span>Discount</span><span id="cart-discount-val">₹0</span></div>
+        <div class="flex justify-between"><span>Shipping</span><span id="cart-shipping-val" class="text-white font-semibold">FREE</span></div>
+        <div class="flex justify-between text-sm font-bold text-white pt-2 border-t border-white/10">
+          <span>Total</span><span id="cart-total-val" class="text-[#ecd19a] text-base">₹0</span>
+        </div>
+      </div>
+      <button type="button" onclick="AuraApp.openCheckoutModal()" class="w-full py-3.5 rounded-xl btn-gold text-xs uppercase tracking-[0.16em] shadow-xl">
+        Proceed to Secure Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout & Real Payment Gateway Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-[#111319] border border-[#d4b072]/40 p-6 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d4b072]">ENCRYPTED CHECKOUT</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white">Shipping &amp; Online Payment</h3>
+        </div>
+        <button type="button" onclick="AuraApp.closeCheckoutModal()" class="text-neutral-400 hover:text-white text-xl">✕</button>
+      </div>
+
+      <form id="checkout-shipping-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Shipping & Payment Selection -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Full Name *</label>
+              <input type="text" name="ship-name" required class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Phone / WhatsApp *</label>
+              <input type="tel" name="ship-phone" required class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Email (for receipt &amp; tracking)</label>
+            <input type="email" name="ship-email" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Delivery Address *</label>
+            <input type="text" name="ship-address" placeholder="House/Flat, Street, Area, Landmark" required class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">City *</label>
+              <input type="text" name="ship-city" required class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Pincode *</label>
+              <input type="text" name="ship-pincode" required class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Payment Gateway Selector -->
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#ecd19a] mb-2">Choose Payment Gateway</label>
+            <div class="grid grid-cols-3 gap-2.5 mb-3">
+              <button type="button" data-method="razorpay" onclick="AuraApp.selectPaymentMethod('razorpay')" class="pay-method-tab p-3 rounded-xl border text-left">
+                <div class="text-xs font-bold">Razorpay</div>
+                <div class="text-[10px] opacity-75">Cards / UPI / Net</div>
+              </button>
+              <button type="button" data-method="upi" onclick="AuraApp.selectPaymentMethod('upi')" class="pay-method-tab p-3 rounded-xl border text-left">
+                <div class="text-xs font-bold">Direct UPI QR</div>
+                <div class="text-[10px] opacity-75">GPay / PhonePe</div>
+              </button>
+              <button type="button" data-method="cod" onclick="AuraApp.selectPaymentMethod('cod')" class="pay-method-tab p-3 rounded-xl border text-left">
+                <div class="text-xs font-bold">Cash / COD</div>
+                <div class="text-[10px] opacity-75">Pay on Delivery</div>
+              </button>
+            </div>
+            <div id="payment-method-panel"></div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-5 p-5 rounded-2xl bg-[#090a0d] border border-white/10 flex flex-col justify-between space-y-4">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#ecd19a] mb-3">Order Summary</h4>
+            <div id="checkout-items-summary" class="space-y-1 max-h-56 overflow-y-auto"></div>
+          </div>
+          <div class="space-y-2 pt-3 border-t border-white/10 text-xs">
+            <div class="flex justify-between text-neutral-400"><span>Subtotal</span><span id="checkout-subtotal" class="text-white">₹0</span></div>
+            <div class="flex justify-between text-emerald-400"><span>Discount</span><span id="checkout-discount">₹0</span></div>
+            <div class="flex justify-between text-neutral-400"><span>Shipping</span><span id="checkout-shipping" class="text-white">FREE</span></div>
+            <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-white/10">
+              <span>Payable Total</span><span id="checkout-total" class="text-[#ecd19a]">₹0</span>
+            </div>
+            <button type="submit" class="w-full py-4 mt-3 rounded-xl btn-gold text-xs uppercase tracking-[0.18em] shadow-xl">
+              Complete Order &amp; Pay Now →
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="order-success-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="order-success-body" class="w-full max-w-md rounded-3xl bg-[#111319] border border-[#d4b072]/45 p-7 text-center shadow-2xl"></div>
+  </div>
+
+  <!-- Customer Auth Modal (Sign In / Register) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-[#111319] border border-[#d4b072]/40 p-7 shadow-2xl">
+      <button type="button" onclick="AuraApp.closeAuthModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white text-lg">✕</button>
+
+      <div class="text-center mb-5">
+        <div class="font-cinzel text-2xl font-bold tracking-[0.22em] text-[#ecd19a]">AURA</div>
+        <p class="text-[11px] text-neutral-400 mt-1">Sign in or create an account for Order Tracking, Saved Designs &amp; Profile.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/50 border border-white/10 mb-5">
+        <button type="button" id="auth-tab-login" onclick="AuraApp.switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-[#d4b072] text-[#090a0d]">Sign In</button>
+        <button type="button" id="auth-tab-register" onclick="AuraApp.switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-neutral-400">Create Account</button>
+      </div>
+
+      <form id="customer-login-form" class="space-y-3.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Email or Phone Number</label>
+          <input type="text" name="identifier" required placeholder="you@example.com or 9876543210" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Password</label>
+          <input type="password" name="password" required placeholder="••••••••" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl btn-gold text-xs uppercase tracking-wider">Sign In to AURA</button>
+      </form>
+
+      <form id="customer-register-form" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Full Name *</label>
+          <input type="text" name="name" required placeholder="Your full name" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Phone *</label>
+            <input type="tel" name="phone" required placeholder="10-digit mobile" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Email *</label>
+            <input type="email" name="email" required placeholder="you@mail.com" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-neutral-400 mb-1">Create Password *</label>
+          <input type="password" name="password" required minlength="4" placeholder="Minimum 4 characters" class="w-full p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:border-[#d4b072] focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl btn-gold text-xs uppercase tracking-wider">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Account Portal Modal (Orders, Tracking, Profile, Saved Designs, Wishlist) -->
+  <div id="account-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-[#111319] border border-[#d4b072]/40 p-6 sm:p-8 shadow-2xl my-auto max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d4b072]">MEMBER PORTAL</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white">Your AURA Account</h3>
+        </div>
+        <button type="button" onclick="AuraApp.closeAccountModal()" class="text-neutral-400 hover:text-white text-xl">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pb-4 mb-4 border-b border-white/10">
+        <button type="button" data-tab="orders" onclick="AuraApp.switchAccountTab('orders')" class="account-tab-btn px-4 py-2 rounded-xl text-xs font-bold">My Orders &amp; Tracking</button>
+        <button type="button" data-tab="profile" onclick="AuraApp.switchAccountTab('profile')" class="account-tab-btn px-4 py-2 rounded-xl text-xs font-bold">Profile &amp; Address</button>
+        <button type="button" data-tab="designs" onclick="AuraApp.switchAccountTab('designs')" class="account-tab-btn px-4 py-2 rounded-xl text-xs font-bold">Saved Custom Designs</button>
+        <button type="button" data-tab="wishlist" onclick="AuraApp.switchAccountTab('wishlist')" class="account-tab-btn px-4 py-2 rounded-xl text-xs font-bold">Wishlist</button>
+      </div>
+
+      <div id="account-tab-body" class="flex-1 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Public Order Tracker Modal -->
+  <div id="track-order-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-[#111319] border border-[#d4b072]/40 p-6 sm:p-8 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d4b072]">REAL-TIME DISPATCH</span>
+          <h3 class="font-editorial text-2xl font-bold text-white">Track Your Order</h3>
+        </div>
+        <button type="button" onclick="AuraApp.closeTrackOrderModal()" class="text-neutral-400 hover:text-white text-xl">✕</button>
+      </div>
+
+      <form id="public-track-form" class="flex gap-2.5 mb-5">
+        <input type="text" id="public-track-order-id" placeholder="Enter Order ID (e.g. AURA-101...)" required class="flex-1 p-3 rounded-xl bg-white/5 border border-white/15 text-xs text-white uppercase font-mono focus:border-[#d4b072] focus:outline-none" />
+        <button type="submit" class="px-6 py-3 rounded-xl btn-gold text-xs uppercase tracking-wider">Track</button>
+      </form>
+
+      <div id="public-track-result">
+        <p class="text-xs text-neutral-400">Enter the Order ID from your confirmation receipt, or sign in to view all your orders automatically.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sticky Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#090a0d]/95 backdrop-blur-xl border-t border-white/10 px-4 py-2 flex items-center justify-around text-[10px] font-semibold text-neutral-400">
+    <a href="#limited-drops" class="flex flex-col items-center gap-0.5 text-[#ecd19a]"><span>✦</span><span>Drops</span></a>
+    <a href="#custom-studio" class="flex flex-col items-center gap-0.5 hover:text-white"><span>🎨</span><span>Studio</span></a>
+    <button type="button" onclick="AuraApp.openTrackOrderModal()" class="flex flex-col items-center gap-0.5 hover:text-white"><span>📦</span><span>Track</span></button>
+    <button type="button" onclick="AuraApp.openAccountModal('orders')" class="flex flex-col items-center gap-0.5 hover:text-white"><span>👤</span><span>Account</span></button>
+    <button type="button" onclick="AuraApp.openCartDrawer()" class="flex flex-col items-center gap-0.5 hover:text-white relative">
+      <span>🛍️</span><span>Bag</span>
+      <span class="cart-count-badge hidden absolute -top-1 -right-2 w-4 h-4 rounded-full bg-[#d4b072] text-[#090a0d] text-[9px] font-bold flex items-center justify-center">0</span>
+    </button>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/intro.js"></script>
+  <script src="assets/js/studio.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
